@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simón Veiga | QA Analyst & Software Developer</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-card: #131a2a;
+      --bg-card-hover: #182236;
+      --border: #243049;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-green: #10b981;
+      --accent-purple: #a855f7;
+      --tag-bg: rgba(56, 189, 248, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    a:hover {
+      opacity: 0.85;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent-green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-green);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 1;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0f19;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+    }
+
+    /* Secciones */
+    section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      font-size: 1rem;
+    }
+
+    /* Proyectos */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      transition: border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+    }
+
+    .project-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .project-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .project-role {
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: rgba(168, 85, 247, 0.15);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .project-list {
+      margin-left: 20px;
+      margin-bottom: 22px;
+      color: #cbd5e1;
+    }
+
+    .project-list li {
+      margin-bottom: 8px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .link-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      opacity: 1;
+    }
+
+    .link-pill.live {
+      border-color: rgba(16, 185, 129, 0.4);
+      color: var(--accent-green);
+    }
+
+    /* Stack técnico */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .skill-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: var(--accent);
+    }
+
+    .skill-box ul {
+      list-style: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .skill-box li {
+      padding: 4px 0;
+    }
+
+    .skill-box li::before {
+      content: "▹ ";
+      color: var(--accent);
+    }
+
+    /* Formación */
+    .edu-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    .edu-item h3 {
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .edu-meta {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .edu-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 48px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      nav ul {
+        gap: 14px;
+      }
+      .hero {
+        padding: 56px 0 48px;
+      }
+      .project-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="logo">Simón<span>.QA</span></a>
+      <nav>
+        <ul>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#formacion">Formación</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="badge-status">
+        <span class="dot"></span> Disponible para roles QA Analyst / Software Testing
+      </div>
+      <h1>Hola, soy <span>Simón Veiga</span>.<br />QA Analyst & Software Developer en formación.</h1>
+      <p>
+        Especializado en aseguramiento de calidad funcional, pruebas de API REST, validación de roles y permisos (RBAC) y documentación técnica. Estudiante de la Tecnicatura Superior en Desarrollo de Software (IFTS N° 04) en Buenos Aires, Argentina.
+      </p>
+      <div class="hero-actions">
+        <a href="#proyectos" class="btn btn-primary">Ver proyectos y demos</a>
+        <a href="https://github.com/Saimoon99" target="_blank" rel="noopener" class="btn btn-secondary">GitHub (@Saimoon99)</a>
+        <!-- EDITAR: Reemplazá el href con el link a tu perfil de LinkedIn -->
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos">
+      <h2 class="section-title">Proyectos Destacados</h2>
+      <p class="section-subtitle">Experiencia práctica en equipos ágiles, validación en producción y modelado de sistemas.</p>
+
+      <div class="projects-grid">
+
+        <!-- PROYECTO 1: ECOBITE -->
+        <article class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">EcoBite — Plataforma Web de Impacto Social</h3>
+            <span class="project-role">QA Analyst · InnovaLAB (Equipo S2605)</span>
+          </div>
+          <p class="project-desc">
+            Simulación laboral de 8 semanas enfocada en el control de calidad integral de una aplicación full-stack desplegada en producción (Frontend en Vercel y Backend en NestJS).
+          </p>
+          <ul class="project-list">
+            <li><strong>Pruebas de API REST:</strong> Validación de endpoints, esquemas de payloads y flujos de autenticación JWT (resolución de errores HTTP 401/403) utilizando Postman y Swagger UI.</li>
+            <li><strong>Testing Funcional y Regresión:</strong> Ejecución de pruebas exploratorias, <em>smoke testing</em> y verificación visual multiplataforma (Desktop y Mobile Responsive).</li>
+            <li><strong>Ciclo de Vida de Defectos:</strong> Reporte detallado, reproducción y seguimiento de bugs críticos (permisos en gestión de direcciones) hasta el cierre con desarrollo.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Postman</span>
+            <span class="tag">Swagger UI</span>
+            <span class="tag">API Testing</span>
+            <span class="tag">JWT Auth</span>
+            <span class="tag">Regresión</span>
+            <span class="tag">Responsive QA</span>
+          </div>
+          <div class="project-links">
+            <a href="https://ecobite-frontend-five.vercel.app/" target="_blank" rel="noopener" class="link-pill live">● App en vivo</a>
+            <a href="https://youtu.be/IQtX6l6xezU" target="_blank" rel="noopener" class="link-pill">▶ Demo Desktop (YouTube)</a>
+            <a href="https://youtube.com/shorts/AxjgPB-kt18" target="_blank" rel="noopener" class="link-pill">▶ Demo Mobile (Short)</a>
+            <a href="https://lnkd.in/p/dxCMYqhn" target="_blank" rel="noopener" class="link-pill">in Post del equipo</a>
+          </div>
+        </article>
+
+        <!-- PROYECTO 2: INTEGRA -->
+        <article class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">INTEGRA — Sistema de Gestión Institucional</h3>
+            <span class="project-role">QA Analyst · InnovaLAB (Equipo 5)</span>
+          </div>
+          <p class="project-desc">
+            Validación End-to-End de un sistema web orientado a la administración de usuarios, espacios y procesos institucionales con arquitectura backend en Python/FastAPI y PostgreSQL.
+          </p>
+          <ul class="project-list">
+            <li><strong>Seguridad y Permisos (RBAC):</strong> Diseño y ejecución de matrices de prueba para validar el control de acceso basado en roles y restricciones por perfil.</li>
+            <li><strong>Integración Backend y Base de Datos:</strong> Verificación de respuestas de endpoints críticos (salud de base de datos, consulta de espacios y módulos de IA) y persistencia en PostgreSQL.</li>
+            <li><strong>Documentación QA:</strong> Estructuración de documentación técnica (<code>doc/qa/README.md</code>), caminos felices/alternativos y evidencia gráfica de ejecución.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">RBAC</span>
+            <span class="tag">E2E Testing</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">FastAPI / Python</span>
+            <span class="tag">GitHub Projects</span>
+            <span class="tag">Documentación QA</span>
+          </div>
+          <div class="project-links">
+            <a href="https://drive.google.com/file/d/1_C6gbLWANs4AZSCV0dCzJsdY5-3yGeBv/view?usp=drivesdk" target="_blank" rel="noopener" class="link-pill">▶ Ver Video Demo Promo (Drive)</a>
+          </div>
+        </article>
+
+        <!-- PROYECTO 3: CONTROL DE STOCK -->
+        <article class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">Control de Stock para Librería</h3>
+            <span class="project-role">Modelado y Diseño de Software · IFTS N° 04</span>
+          </div>
+          <p class="project-desc">
+            Proyecto integrador académico desarrollado en equipo para el relevamiento funcional, diseño de arquitectura y lógica de negocio de un sistema de gestión de inventario.
+          </p>
+          <ul class="project-list">
+            <li><strong>Análisis y Requerimientos:</strong> Definición de historias de usuario, casos de uso y reglas de negocio para altas, bajas, modificaciones y alertas de stock mínimo.</li>
+            <li><strong>Modelado de Datos:</strong> Diseño de entidades, relaciones y flujos operativos para asegurar la integridad de los movimientos de mercadería.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Análisis Funcional</span>
+            <span class="tag">Casos de Uso</span>
+            <span class="tag">Modelado de Datos</span>
+            <span class="tag">Lógica de Negocio</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Saimoon99" target="_blank" rel="noopener" class="link-pill">⌥ Ver repositorios en GitHub</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- STACK TÉCNICO -->
+    <section id="stack">
+      <h2 class="section-title">Stack Técnico</h2>
+      <p class="section-subtitle">Herramientas y tecnologías que utilizo en pruebas de software y desarrollo.</p>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>QA & Testing</h3>
+          <ul>
+            <li>Testing Manual & Exploratorio</li>
+            <li>Pruebas de Regresión & Smoke</li>
+            <li>Diseño de Casos de Prueba</li>
+            <li>Reporte y Seguimiento de Bugs</li>
+            <li>Validación RBAC / Seguridad</li>
+            <li>Tricentis Tosca (Bases)</li>
+          </ul>
+        </div>
+
+        <div class="skill-box">
+          <h3>API & Bases de Datos</h3>
+          <ul>
+            <li>Postman (Colecciones y Entornos)</li>
+            <li>Swagger UI / OpenAPI</li>
+            <li>PostgreSQL & SQL</li>
+            <li>Validación JSON & Códigos HTTP</li>
+          </ul>
+        </div>
+
+        <div class="skill-box">
+          <h3>Desarrollo & Entorno</h3>
+          <ul>
+            <li>Python (FastAPI / Scripting)</li>
+            <li>HTML5 & CSS3</li>
+            <li>Git & GitHub</li>
+            <li>Visual Studio Code / Linux & Windows</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMACIÓN -->
+    <section id="formacion">
+      <h2 class="section-title">Formación Académica</h2>
+      <p class="section-subtitle">Estudios técnicos superiores y especialización en tecnología.</p>
+
+      <div class="edu-item">
+        <h3>Tecnicatura Superior en Desarrollo de Software</h3>
+        <div class="edu-meta">Instituto de Formación Técnica Superior N° 04 (IFTS N° 04) · En curso</div>
+        <p>Materias clave: Modelado y Diseño de Software, Lógica Computacional, Práctica Profesional e Inglés Técnico.</p>
+      </div>
+
+      <div class="edu-item">
+        <h3>Formación Práctica en Quality Assurance & API Testing</h3>
+        <div class="edu-meta">InnovaLAB · Proyectos EcoBite & INTEGRA</div>
+        <p>Entrenamiento intensivo en metodologías ágiles, pruebas de APIs REST, bases de datos relacionales y trabajo colaborativo con equipos de desarrollo.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://github.com/Saimoon99" target="_blank" rel="noopener">GitHub</a>
+        <!-- EDITAR: Reemplazá con tu URL de LinkedIn y tu correo -->
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:tuemail@ejemplo.com">Email</a>
+      </div>
+      <p>Simón Veiga · Buenos Aires, Argentina · 2026</p>
+    </div>
+  </footer>
+
+</body>
+</html>
